@@ -17,6 +17,15 @@ Third-party code and text included
   reproduce its grading.
 - m5/automationbench/ (synth-data)  uses schema code of AutomationBench (https://github.com/zapier/AutomationBench), MIT License,
   Copyright (c) 2026 Zapier, Inc.; generated problems may contain derived schema text.
+- m5/imobench/answer_grader_prompt.txt and m5/imobench/proof_grader_prompt.txt (aai-open)  autograder prompts of the
+  IMO-Bench paper (https://github.com/google-deepmind/superhuman), as adapted in Marin
+  (https://github.com/marin-community/marin, Apache License 2.0).
+- m5/healthbench/eval/official.py (aai-open)  grader template and scoring ported from OpenAI simple-evals
+  (https://github.com/openai/simple-evals), MIT License, Copyright (c) 2024 OpenAI.
+- aa_evals/paperbench/ and task_synthesis/paperbench/code_dev_instructions.txt (aai-open)  judge messages and task
+  instructions of PaperBench (https://github.com/openai/frontier-evals), MIT License, Copyright (c) OpenAI.
+- aa_evals/harveylab/judge.py (aai-open)  port of the judge in Harbor rewardkit
+  (https://github.com/harbor-framework/harbor), Apache License 2.0.
 - tb_agents/pi_continuation.py  short patch snippets against the Pi coding agent's CLI
   (npm @earendil-works/pi-coding-agent), MIT License.
 - synth/vllm_plugins/  runtime plugins for vLLM (Apache License 2.0); no vLLM source is copied.

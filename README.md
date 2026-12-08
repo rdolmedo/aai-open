@@ -40,6 +40,11 @@ AAI-open is versioned: a version pins item sets, protocol, graders, weights and 
 of our Snowball scaling evaluations; v0.1 is the current code. See `docs/aai_open/VERSIONS.md`; every run records
 its `aai_open_version` (`aa_evals/common/aai_open.py`).
 
+## Other benchmarks
+
+The repository also has our eval code for SWE-bench Pro, SWE-bench Science, DeepSWE, PaperBench, Harvey LAB, HealthBench
+and IMO-Bench. They are not part of the AAI-open index. See `docs/benchmarks/README.md`.
+
 ## Evaluating an SFT model
 
 `aa_evals/campaign/SFT_EVAL.md` is the runbook we use (with `example_sft_snowball.json` and the expected throughput

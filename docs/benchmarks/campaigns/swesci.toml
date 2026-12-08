@@ -1,0 +1,58 @@
+# swesci, arm F, Nemotron 3.5 Super. Cluster paths, pool files and bids are ours; adapt them.
+id = "20261204-nemotron35-super-mm-text-ev2-swesci-prod-armF"
+teacher = "nemotron35-super-mm-text"
+root = "/data/aai/evals2/swesci/runs"
+export_interval_sec = 120
+
+[protocol]
+pi_cache = "/data/aai/tbench/agent_cache_pi_cont_reasoning_v1"
+pi_bundle_sha256 = "fb2aabdf0c016d4d00aab7aa306d58100e0fbe25efee7f405afe6d0b1b3cdf2b"
+glibc_compat_archive = "/data/aai/tbench/synth/shared/pi-runtime/glibc-compat.tar"
+
+[protocol.patch_snapshot]
+at_sec = [5400]
+command = "cd /app/task_[0-9][0-9][0-9] || exit 3; set -e; cd .; git() { command git -c safe.directory=\"*\" -c core.fsmonitor=false -c gc.auto=0 -c maintenance.auto=false \"$@\"; }; tmp=$(mktemp -d /tmp/.ps.XXXXXX); trap 'rm -rf \"$tmp\"' EXIT; gd=$(git rev-parse --git-dir); objs=$(cd \"$(git rev-parse --git-path objects)\" && pwd); mkdir -p \"$tmp/objects\"; export GIT_INDEX_FILE=\"$tmp/index\" GIT_OBJECT_DIRECTORY=\"$tmp/objects\" GIT_ALTERNATE_OBJECT_DIRECTORIES=\"$objs\"; if [ -f \"$gd/index\" ]; then cp \"$gd/index\" \"$GIT_INDEX_FILE\"; else git read-tree HEAD; fi; git add -A; git diff --cached --binary \"$(git rev-list --max-parents=0 HEAD | head -n 1)\""
+timeout_sec = 600
+
+[train]
+enabled = false
+
+[eval]
+tasks = "/data/aai/evals2/swesci/bundle/tasks-all.txt"
+tasks_sha256 = "c9447945aeb857f405ba976479c68f696102f53d395617cd3aaf62c57075ce2c"
+bundle_source = "/data/aai/evals2/swesci/bundle/tasks.tar"
+attempts_per_task = 4
+
+[branch]
+record = true
+
+[smoke]
+attempts = [{ task = "swesci-067", kind = "eval", cap = 128, context_window = 32768 }]
+
+[serving]
+external = "/data/aai/evals2/swesci/admission/super-prod-armF.json"
+external_max_agents = 48
+
+[workers]
+count = 2
+slots = 48
+cpus = 16
+memory_gib = 256
+disk_gib = 640
+bid = 61
+
+[controller]
+bid = 61
+
+[harbor]
+resource_guard = true
+verifier_infra_retries = 3
+
+[tail]
+idle_fraction = 0.0
+max_remaining_fraction = 0.0
+hold_minutes = 5
+starved_minutes = 1000000
+
+[archive]
+pack_on_complete = false

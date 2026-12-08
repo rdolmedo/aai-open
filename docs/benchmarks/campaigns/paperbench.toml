@@ -1,0 +1,51 @@
+# paperbench, arm F, Nemotron 3.5 Super. Cluster paths, pool files and bids are ours; adapt them.
+id = "20261204-ev2-paperb-super-prod-F"
+teacher = "nemotron35-super-mm-text"
+root = "/data/aai/evals2/paperb/runs"
+export_interval_sec = 120
+
+[protocol]
+pi_cache = "/data/aai/tbench/agent_cache_pi_cont_reasoning_v1"
+pi_bundle_sha256 = "fb2aabdf0c016d4d00aab7aa306d58100e0fbe25efee7f405afe6d0b1b3cdf2b"
+glibc_compat_archive = "/data/aai/tbench/synth/shared/pi-runtime/glibc-compat.tar"
+
+[train]
+enabled = false
+
+[eval]
+tasks = "/data/aai/evals2/paperb/ops/codex-dispatch/production-tasks.txt"
+tasks_sha256 = "0619550247fdd344cc8959f32c95ee68b78c5636e7cb0a53bd57320b680d04ca"
+bundle_source = "/data/aai/evals2/paperb/tasks/v1/tasks.tar"
+attempts_per_task = 3
+
+[branch]
+record = true
+
+[smoke]
+attempts = [
+  { task = "pbtest-mechanistic-understanding", kind = "eval", cap = 128, context_window = 32768 },
+]
+
+[serving]
+external = "/data/aai/evals2/paperb/ops/expansion/admission/super-F.json"
+external_max_agents = 16
+
+[workers]
+count = 1
+slots = 16
+cpus = 12
+memory_gib = 64
+disk_gib = 200
+bid = 61
+
+[harbor]
+resource_guard = true
+
+[tail]
+idle_fraction = 0.0
+max_remaining_fraction = 0.0
+hold_minutes = 5
+starved_minutes = 1000000
+
+[archive]
+pack_on_complete = false

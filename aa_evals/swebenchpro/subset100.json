@@ -1,0 +1,48 @@
+{
+ "n": 100,
+ "of": 642,
+ "seed": 20261204,
+ "min_per_repo": 3,
+ "sizes": {
+  "NodeBB/NodeBB": 38,
+  "ansible/ansible": 82,
+  "element-hq/element-web": 52,
+  "flipt-io/flipt": 78,
+  "future-architect/vuls": 58,
+  "gravitational/teleport": 68,
+  "internetarchive/openlibrary": 82,
+  "navidrome/navidrome": 52,
+  "protonmail/webclients": 55,
+  "qutebrowser/qutebrowser": 73,
+  "tutao/tutanota": 4
+ },
+ "allocation": {
+  "tutao/tutanota": 3,
+  "NodeBB/NodeBB": 6,
+  "ansible/ansible": 13,
+  "element-hq/element-web": 8,
+  "flipt-io/flipt": 12,
+  "future-architect/vuls": 9,
+  "gravitational/teleport": 10,
+  "internetarchive/openlibrary": 12,
+  "navidrome/navidrome": 8,
+  "protonmail/webclients": 8,
+  "qutebrowser/qutebrowser": 11
+ },
+ "language_full": {
+  "go": 256,
+  "js": 145,
+  "python": 237,
+  "ts": 4
+ },
+ "language_subset": {
+  "go": 39,
+  "js": 22,
+  "python": 36,
+  "ts": 3
+ },
+ "list": "aa_evals/swebenchpro/subset100.txt",
+ "list_sha256": "6adb328f89d7d52b0ec6f153c5e998984cf745f331326250e422bb92fb895a8c",
+ "script_sha256": "0801dd1364eecbcd2e35b052026790e8826591d55d41627ec915f34c73ecaea4",
+ "rule": "proportional by repo (largest remainder), floor min_per_repo; per-repo seeded sample"
+}
